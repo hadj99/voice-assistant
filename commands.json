@@ -1,0 +1,430 @@
+{
+  "version": 1,
+  "wake_phrases": ["hey pilot", "ok pilot", "voice pilot"],
+  "filler_words": [
+    "please", "hey", "hi", "hello", "can you", "could you", "would you",
+    "just", "um", "uh", "okay", "ok", "kindly", "go ahead and"
+  ],
+  "commands": [
+    {
+      "id": "open_app",
+      "category": "Apps & Navigation",
+      "description": "Launch an installed app by name",
+      "patterns": ["open {app_name}", "launch {app_name}", "start {app_name}", "switch to {app_name}"],
+      "requiresConfirmation": false,
+      "example": "open Spotify"
+    },
+    {
+      "id": "open_url",
+      "category": "Apps & Navigation",
+      "description": "Open a website URL in the browser",
+      "patterns": ["open url {query}", "go to website {query}", "browse {query}"],
+      "requiresConfirmation": false,
+      "example": "open url wikipedia.org"
+    },
+    {
+      "id": "open_settings",
+      "category": "Apps & Navigation",
+      "description": "Open Android system settings",
+      "patterns": ["open settings", "go to settings", "system settings"],
+      "requiresConfirmation": false,
+      "example": "open settings"
+    },
+    {
+      "id": "open_wifi_settings",
+      "category": "Apps & Navigation",
+      "description": "Open Wi-Fi settings panel",
+      "patterns": ["open wifi settings", "wifi settings"],
+      "requiresConfirmation": false,
+      "example": "open wifi settings"
+    },
+    {
+      "id": "open_bluetooth_settings",
+      "category": "Apps & Navigation",
+      "description": "Open Bluetooth settings",
+      "patterns": ["open bluetooth settings", "bluetooth settings"],
+      "requiresConfirmation": false,
+      "example": "open bluetooth settings"
+    },
+    {
+      "id": "nav_back",
+      "category": "Apps & Navigation",
+      "description": "Press Android Back via AccessibilityService",
+      "patterns": ["go back", "navigate back", "back"],
+      "requiresConfirmation": false,
+      "example": "go back"
+    },
+    {
+      "id": "nav_home",
+      "category": "Apps & Navigation",
+      "description": "Go to the Android home screen",
+      "patterns": ["go home", "home screen", "go to home"],
+      "requiresConfirmation": false,
+      "example": "go home"
+    },
+    {
+      "id": "nav_recents",
+      "category": "Apps & Navigation",
+      "description": "Open Android recent apps switcher",
+      "patterns": ["open recents", "recent apps", "recents", "switch apps"],
+      "requiresConfirmation": false,
+      "example": "open recents"
+    },
+    {
+      "id": "scroll_amount",
+      "category": "Screen Control",
+      "description": "Scroll or swipe in a direction multiple times",
+      "patterns": ["scroll {direction} {amount}", "swipe {direction} {amount}"],
+      "requiresConfirmation": false,
+      "example": "scroll down twice"
+    },
+    {
+      "id": "scroll",
+      "category": "Screen Control",
+      "description": "Scroll or swipe up, down, left, or right",
+      "patterns": ["scroll {direction}", "swipe {direction}"],
+      "requiresConfirmation": false,
+      "example": "scroll down"
+    },
+    {
+      "id": "tap_post_or_send",
+      "category": "Screen Control",
+      "description": "Tap a Post or Send button (always requires confirmation)",
+      "patterns": ["tap post", "press post", "click post", "tap send", "press send", "click send"],
+      "requiresConfirmation": true,
+      "example": "tap Post"
+    },
+    {
+      "id": "tap_target",
+      "category": "Screen Control",
+      "description": "Tap a visible button or item matching text or content description",
+      "patterns": ["tap {query}", "click {query}", "press {query}", "select {query}"],
+      "requiresConfirmation": false,
+      "example": "tap Share"
+    },
+    {
+      "id": "long_press_target",
+      "category": "Screen Control",
+      "description": "Long-press a visible UI element by label",
+      "patterns": ["long press {query}", "hold {query}"],
+      "requiresConfirmation": false,
+      "example": "long press Message"
+    },
+    {
+      "id": "type_in_app",
+      "category": "Screen Control",
+      "description": "Open an app and type text into its first non-password input field",
+      "patterns": ["type {message_text} in {app_name}", "write {message_text} in {app_name}"],
+      "requiresConfirmation": false,
+      "example": "type this in Notes"
+    },
+    {
+      "id": "type_text",
+      "category": "Screen Control",
+      "description": "Type text into the currently focused non-password input field",
+      "patterns": ["type {message_text}", "enter text {message_text}", "write {message_text}"],
+      "requiresConfirmation": false,
+      "example": "type meeting at 3pm"
+    },
+    {
+      "id": "clear_text",
+      "category": "Screen Control",
+      "description": "Clear the active non-password text input field",
+      "patterns": ["clear text", "clear field", "erase text"],
+      "requiresConfirmation": true,
+      "example": "clear text"
+    },
+    {
+      "id": "press_enter",
+      "category": "Screen Control",
+      "description": "Submit or press Enter on the active text field",
+      "patterns": ["press enter", "hit enter", "submit field"],
+      "requiresConfirmation": false,
+      "example": "press enter"
+    },
+    {
+      "id": "read_screen",
+      "category": "Screen Control",
+      "description": "Summarize clickable labels on the current screen",
+      "patterns": ["read screen", "what is on screen", "list buttons"],
+      "requiresConfirmation": false,
+      "example": "read screen"
+    },
+    {
+      "id": "media_play",
+      "category": "Media & Volume",
+      "description": "Play or resume active media",
+      "patterns": ["play", "play music", "resume", "resume music"],
+      "requiresConfirmation": false,
+      "example": "play"
+    },
+    {
+      "id": "media_pause",
+      "category": "Media & Volume",
+      "description": "Pause active media playback",
+      "patterns": ["pause", "pause music", "pause media"],
+      "requiresConfirmation": false,
+      "example": "pause"
+    },
+    {
+      "id": "media_next",
+      "category": "Media & Volume",
+      "description": "Skip to the next media track",
+      "patterns": ["next", "next track", "next song", "skip track"],
+      "requiresConfirmation": false,
+      "example": "next"
+    },
+    {
+      "id": "media_previous",
+      "category": "Media & Volume",
+      "description": "Go back to the previous media track",
+      "patterns": ["previous", "previous track", "previous song", "last track"],
+      "requiresConfirmation": false,
+      "example": "previous"
+    },
+    {
+      "id": "volume_up",
+      "category": "Media & Volume",
+      "description": "Increase media volume",
+      "patterns": ["volume up", "louder", "increase volume", "turn volume up"],
+      "requiresConfirmation": false,
+      "example": "volume up"
+    },
+    {
+      "id": "volume_down",
+      "category": "Media & Volume",
+      "description": "Decrease media volume",
+      "patterns": ["volume down", "quieter", "lower volume", "turn volume down"],
+      "requiresConfirmation": false,
+      "example": "volume down"
+    },
+    {
+      "id": "volume_mute",
+      "category": "Media & Volume",
+      "description": "Mute media audio",
+      "patterns": ["mute", "mute volume", "silence media"],
+      "requiresConfirmation": false,
+      "example": "mute"
+    },
+    {
+      "id": "volume_unmute",
+      "category": "Media & Volume",
+      "description": "Unmute media audio",
+      "patterns": ["unmute", "unmute volume"],
+      "requiresConfirmation": false,
+      "example": "unmute"
+    },
+    {
+      "id": "call_now",
+      "category": "Calls & SMS",
+      "description": "Place a phone call immediately without confirmation",
+      "patterns": ["call now {contact_name}", "call {contact_name} now"],
+      "requiresConfirmation": false,
+      "example": "call now Mom"
+    },
+    {
+      "id": "call_contact",
+      "category": "Calls & SMS",
+      "description": "Look up a contact and confirm before calling",
+      "patterns": ["call {contact_name}", "phone {contact_name}"],
+      "requiresConfirmation": true,
+      "example": "call Mom"
+    },
+    {
+      "id": "dial_number",
+      "category": "Calls & SMS",
+      "description": "Dial a spoken phone number with confirmation",
+      "patterns": ["dial {phone_number}", "call number {phone_number}"],
+      "requiresConfirmation": true,
+      "example": "dial 5551234567"
+    },
+    {
+      "id": "send_sms",
+      "category": "Calls & SMS",
+      "description": "Draft an SMS and require confirmation before sending",
+      "patterns": [
+        "text {contact_name} {message_text}",
+        "sms {contact_name} {message_text}",
+        "send text to {contact_name} saying {message_text}"
+      ],
+      "requiresConfirmation": true,
+      "example": "text John I'm late"
+    },
+    {
+      "id": "whatsapp_message",
+      "category": "Messaging Apps",
+      "description": "Open WhatsApp chat draft and confirm before sending",
+      "patterns": [
+        "whatsapp {contact_name} {message_text}",
+        "send whatsapp to {contact_name} saying {message_text}",
+        "message {contact_name} on whatsapp {message_text}"
+      ],
+      "requiresConfirmation": true,
+      "example": "whatsapp Alex running 5 minutes late"
+    },
+    {
+      "id": "telegram_message",
+      "category": "Messaging Apps",
+      "description": "Open Telegram chat draft and confirm before sending",
+      "patterns": [
+        "telegram {contact_name} {message_text}",
+        "send telegram to {contact_name} saying {message_text}",
+        "message {contact_name} on telegram {message_text}"
+      ],
+      "requiresConfirmation": true,
+      "example": "telegram Alex check your email"
+    },
+    {
+      "id": "set_timer",
+      "category": "Alarms & Calendar",
+      "description": "Start a countdown timer via Clock intent",
+      "patterns": ["set a timer for {duration}", "set timer for {duration}", "timer for {duration}"],
+      "requiresConfirmation": false,
+      "example": "set a timer for 10 minutes"
+    },
+    {
+      "id": "set_alarm",
+      "category": "Alarms & Calendar",
+      "description": "Create an alarm via Clock intent",
+      "patterns": ["set an alarm for {query}", "set alarm for {query}", "wake me up at {query}"],
+      "requiresConfirmation": false,
+      "example": "set alarm for 7:30 am"
+    },
+    {
+      "id": "create_calendar_event",
+      "category": "Alarms & Calendar",
+      "description": "Open a pre-filled calendar event draft",
+      "patterns": ["create calendar event {query}", "add calendar event {query}", "schedule event {query}"],
+      "requiresConfirmation": false,
+      "example": "create calendar event Dentist tomorrow"
+    },
+    {
+      "id": "read_notifications",
+      "category": "Notifications",
+      "description": "Summarize active notifications with sensitive OTP/card redaction",
+      "patterns": ["read notifications", "summarize notifications", "check notifications", "any notifications"],
+      "requiresConfirmation": false,
+      "example": "read notifications"
+    },
+    {
+      "id": "ig_search",
+      "category": "Instagram Flow",
+      "description": "Search for a user or topic inside Instagram",
+      "patterns": ["search {query} on instagram", "instagram search {query}"],
+      "requiresConfirmation": false,
+      "example": "search john on instagram"
+    },
+    {
+      "id": "ig_open_profile",
+      "category": "Instagram Flow",
+      "description": "Open a matching profile from Instagram search results",
+      "patterns": ["open profile {query}", "view profile {query}"],
+      "requiresConfirmation": false,
+      "example": "open profile john"
+    },
+    {
+      "id": "ig_open_latest_post",
+      "category": "Instagram Flow",
+      "description": "Open the top/latest post on an Instagram profile",
+      "patterns": ["open latest post", "open first post", "view latest post"],
+      "requiresConfirmation": false,
+      "example": "open latest post"
+    },
+    {
+      "id": "social_draft_comment",
+      "category": "Instagram & TikTok",
+      "description": "Draft a comment on Instagram or TikTok and require confirmation before posting",
+      "patterns": ["comment {comment_text}", "draft comment {comment_text}", "comment on post {comment_text}"],
+      "requiresConfirmation": true,
+      "example": "comment nice setup"
+    },
+    {
+      "id": "ig_draft_dm",
+      "category": "Instagram Flow",
+      "description": "Draft an Instagram DM and require confirmation before sending",
+      "patterns": ["dm {contact_name} {message_text}", "draft dm to {contact_name} saying {message_text}"],
+      "requiresConfirmation": true,
+      "example": "dm john hey check this out"
+    },
+    {
+      "id": "tt_next_video_amount",
+      "category": "TikTok Flow",
+      "description": "Swipe to the next TikTok video N times",
+      "patterns": ["next video {amount}", "skip video {amount}"],
+      "requiresConfirmation": false,
+      "example": "next video twice"
+    },
+    {
+      "id": "tt_next_video",
+      "category": "TikTok Flow",
+      "description": "Swipe down to the next TikTok video",
+      "patterns": ["next video", "skip video"],
+      "requiresConfirmation": false,
+      "example": "next video"
+    },
+    {
+      "id": "tt_previous_video_amount",
+      "category": "TikTok Flow",
+      "description": "Swipe up to the previous TikTok video N times",
+      "patterns": ["previous video {amount}"],
+      "requiresConfirmation": false,
+      "example": "previous video twice"
+    },
+    {
+      "id": "tt_previous_video",
+      "category": "TikTok Flow",
+      "description": "Swipe up to the previous TikTok video",
+      "patterns": ["previous video", "last video"],
+      "requiresConfirmation": false,
+      "example": "previous video"
+    },
+    {
+      "id": "tt_open_comments",
+      "category": "TikTok Flow",
+      "description": "Open the comments drawer on TikTok or Instagram",
+      "patterns": ["open comments", "show comments", "view comments"],
+      "requiresConfirmation": false,
+      "example": "open comments"
+    },
+    {
+      "id": "tt_pause_play",
+      "category": "TikTok Flow",
+      "description": "Tap video center to pause or resume TikTok playback",
+      "patterns": ["pause video", "play video", "toggle video"],
+      "requiresConfirmation": false,
+      "example": "pause video"
+    },
+    {
+      "id": "contextual_search",
+      "category": "Context Aware",
+      "description": "Search inside active app (Instagram/TikTok) or system search",
+      "patterns": ["search {query}", "find {query}"],
+      "requiresConfirmation": false,
+      "example": "search john"
+    },
+    {
+      "id": "social_like_post",
+      "category": "Safety Gated Actions",
+      "description": "Single-tap like on active post (always requires confirmation)",
+      "patterns": ["like post", "like video", "like this"],
+      "requiresConfirmation": true,
+      "example": "like post"
+    },
+    {
+      "id": "social_follow_user",
+      "category": "Safety Gated Actions",
+      "description": "Single-tap follow on active profile (always requires confirmation)",
+      "patterns": ["follow {query}", "follow user", "unfollow {query}", "unfollow user"],
+      "requiresConfirmation": true,
+      "example": "follow john"
+    },
+    {
+      "id": "delete_data",
+      "category": "Safety Gated Actions",
+      "description": "Delete active item or draft (always requires confirmation)",
+      "patterns": ["delete {query}", "delete draft", "discard draft"],
+      "requiresConfirmation": true,
+      "example": "delete draft"
+    }
+  ]
+}

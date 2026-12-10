@@ -1,0 +1,6 @@
+{
+  "name": "VoicePilot Local",
+  "description": "Deterministic local voice-command and accessibility automation controller for Android with zero cloud AI or LLMs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
